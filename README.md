@@ -20,3 +20,10 @@ Expenso is a responsive personal money tracker built with React and Vite. It use
 
 The starter dashboard includes sample entries so the screens are easy to explore. Each signed-in account gets separate browser-local records. Do not put a Supabase service-role secret in the frontend or share it in chat.
 
+
+
+## Deploy to GitHub Pages
+
+The `main` branch deploys automatically through GitHub Actions. In repository Settings → Pages, choose **GitHub Actions** as the source. Add repository Actions secrets named `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` so email/password sign-in works in the hosted build.
+
+After deployment, add `https://gawandehariom460-design.github.io/Expenso/` to the Supabase Auth URL configuration as the Site URL and an allowed redirect URL.
