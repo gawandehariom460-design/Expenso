@@ -5,7 +5,7 @@ import './styles.css';
 
 const seed = {
   entries: [
-    { id: 1, type: 'income', title: 'Part-time shift', category: 'Salary', amount: 570, date: today(-0), note: 'Today's earnings' },
+    { id: 1, type: 'income', title: 'Part-time shift', category: 'Salary', amount: 570, date: today(-0), note: "Today's earnings" },
     { id: 2, type: 'expense', title: 'Lunch', category: 'Food', amount: 120, date: today(-0), note: '' },
     { id: 3, type: 'expense', title: 'Bus fare', category: 'Transport', amount: 40, date: today(-1), note: '' },
     { id: 4, type: 'income', title: 'Website project', category: 'Freelance', amount: 1500, date: today(-2), note: '' },
