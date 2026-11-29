@@ -27,6 +27,26 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Validate Supabase client configuration
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          node --input-type=module -e "
+          const url = (process.env.VITE_SUPABASE_URL || '').trim();
+          const key = (process.env.VITE_SUPABASE_ANON_KEY || '').trim();
+          let invalid = false;
+          if (!/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(url)) {
+            console.error('VITE_SUPABASE_URL must contain only the Supabase project URL, without quotes or the variable name.');
+            invalid = true;
+          }
+          if (!(key.startsWith('sb_publishable_') || key.startsWith('eyJ'))) {
+            console.error('VITE_SUPABASE_ANON_KEY must contain only the publishable or anon key, without quotes or the variable name.');
+            invalid = true;
+          }
+          if (invalid) process.exit(1);
+          console.log('Supabase client configuration format is valid.');
+          "
       - name: Build the app
         run: npm run build
         env:
